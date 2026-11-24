@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b4332">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Training">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>6-month training report — Yassine</title>
+<style>
+  :root {
+    --paper: #f3efe6;
+    --card: #fffdf8;
+    --ink: #1c1915;
+    --muted: #5f584f;
+    --line: #e3dcd0;
+    --green: #1b4332;
+    --green-2: #2d6a4f;
+    --mint: #e7f2eb;
+    --copper: #9a3412;
+    --sand: #f8efe4;
+    --shadow: 0 16px 40px rgba(40, 32, 22, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.55;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--green); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 80px; }
+  header.hero {
+    background: var(--green);
+    color: #f6f3ec;
+    border-radius: 22px;
+    padding: 36px 36px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .eyebrow {
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.75;
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.02;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .lede { max-width: 68ch; margin: 0; color: #e7efe9; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .stat b { display: block; font-size: 20px; font-family: "Iowan Old Style", Palatino, Georgia, serif; }
+  .stat span { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.75; }
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 8px;
+  }
+  nav.toc a {
+    text-decoration: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  nav.toc a:hover { border-color: var(--green); color: var(--green); }
+  .toolbar { display: flex; justify-content: flex-end; margin: 8px 0 0; }
+  button {
+    background: var(--ink);
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  section { margin-top: 34px; }
+  h2 {
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 34px;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }
+  h3 { margin: 0 0 4px; font-size: 20px; }
+  .sub { color: var(--muted); margin: 0 0 16px; max-width: 75ch; }
+  .week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+  .daycard {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    min-height: 148px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow);
+  }
+  .daycard strong { display: block; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+  .daycard em { font-style: normal; display: block; margin-top: 8px; font-weight: 700; }
+  .daycard span { display: block; color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .daycard.hard { background: var(--green); color: #f4f7f4; border-color: var(--green); }
+  .daycard.hard strong, .daycard.hard span { color: #d7eadf; }
+  .daycard.rest { background: var(--sand); }
+  .callout, .rules, .card, .lift, .meal {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .callout { padding: 18px 20px; background: var(--mint); border-color: #cfe0d4; }
+  .rules { padding: 8px 20px 16px; }
+  .rules li { margin: 8px 0; }
+  .dayhead {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--sand);
+    color: var(--copper);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .lift { padding: 16px; margin: 14px 0; }
+  .lift-top { display: flex; gap: 12px; align-items: baseline; margin-bottom: 12px; }
+  .num {
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 28px;
+    color: var(--green);
+    min-width: 42px;
+  }
+  .dose { color: var(--muted); margin: 0; font-size: 14.5px; }
+  .shot { margin: 0 0 12px; }
+  .shot img, .crop {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .slice {
+    width: min(340px, 100%);
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .slice img {
+    width: 318%;
+    max-width: none;
+    height: auto;
+    margin-left: var(--shift, 0%);
+    display: block;
+  }
+  figcaption { color: var(--muted); font-size: 13.5px; margin-top: 8px; }
+  .cols { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; }
+  ol.cues { margin: 8px 0 0; padding-left: 18px; }
+  ol.cues li { margin: 6px 0; }
+  .alt {
+    margin: 12px 0 0;
+    background: var(--sand);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14.5px;
+  }
+  .table-scroll { overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); }
+  #food table { min-width: 720px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: #faf7f1; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .meal { padding: 16px 18px; }
+  .meal h3 { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 26px; }
+  ul.clean { margin: 8px 0 0; padding-left: 18px; }
+  ul.clean li { margin: 5px 0; }
+  .log input[type="text"], .log input[type="number"] {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font: inherit;
+  }
+  .check { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13.5px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
+  .swatch { width: 14px; height: 14px; border-radius: 4px; display: inline-block; margin-right: 6px; vertical-align: -2px; border: 1px solid rgba(0,0,0,.12); }
+  .mapboard { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 14px; }
+  .mapstep, .dayhit {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px 10px 12px;
+    box-shadow: var(--shadow);
+  }
+  .mapstep h3, .dayhit h3 { font-size: 14px; margin: 0 0 4px; }
+  .mapstep p, .dayhit p { margin: 0; color: var(--muted); font-size: 13px; }
+  .mapstep svg, .dayhit svg { width: 100%; height: auto; display: block; }
+  .dayhit { display: grid; grid-template-columns: 280px 1fr; gap: 14px; align-items: center; margin-bottom: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { background: #fde8e4; color: #7a1b14; border-radius: 999px; padding: 4px 9px; font-size: 12.5px; font-weight: 700; }
+  .part { stroke: rgba(40,24,20,.28); stroke-width: 1; }
+  @media (max-width: 900px) {
+    .stats, .week { grid-template-columns: 1fr 1fr; }
+    .cols, .grid2, .dayhit, .mapboard { grid-template-columns: 1fr 1fr; }
+    header.hero { padding: 24px; }
+    .week { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .stats, .week, .mapboard, .dayhit { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: white; }
+    .wrap { max-width: none; padding: 0; }
+    nav.toc, .toolbar, .noprint { display: none !important; }
+    header.hero, .daycard, .lift, .meal, .callout, .rules { box-shadow: none; }
+    section.day { break-before: page; }
+    a { text-decoration: none; color: inherit; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Training report · 6 months</p>
+    <h1>Strength, sprint, recover.</h1>
+    <p class="lede">A six-month plan for Yassine: 24 years, 170 cm, 66 kg, taking creatine. Three gym days of six exercises, one easy run, one sprint day. Repeat the same week, add weight slowly, eat enough, and sleep. That is what builds muscle you can keep.</p>
+    <div class="stats">
+      <div class="stat"><b>170 cm</b><span>Height</span></div>
+      <div class="stat"><b>66 kg</b><span>Weight</span></div>
+      <div class="stat"><b>24</b><span>Age</span></div>
+      <div class="stat"><b>140 g</b><span>Protein / day</span></div>
+      <div class="stat"><b>8 h</b><span>Sleep target</span></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button type="button" onclick="window.print()">Save as PDF / print</button>
+  </div>
+  <nav class="toc">
+    <a href="#week">Week</a>
+    <a href="#rules">Rules</a>
+    <a href="#monday">Monday</a>
+    <a href="#tuesday">Tuesday</a>
+    <a href="#wednesday">Wednesday</a>
+    <a href="#thursday">Thursday</a>
+    <a href="#friday">Friday</a>
+    <a href="#saturday">Saturday</a>
+    <a href="#sunday">Sunday</a>
+    <a href="#food">Food</a>
+    <a href="#progress">6 months</a>
+    <a href="#log">Log</a>
+  </nav>
+
+  <section id="week">
+    <h2>The week</h2>
+    <p class="sub">Same week for 6 months. Six exercises on each gym day. White means that muscle is not trained yet. The red deepens each time you train it. Black red means it is finished for the week. After Saturday the whole body is black red.</p>
+    <div class="legend">
+      <span><i class="swatch" style="background:#f7f4ef"></i>Not yet</span>
+      <span><i class="swatch" style="background:#f0b2a8"></i>Started</span>
+      <span><i class="swatch" style="background:#c62828"></i>Building</span>
+      <span><i class="swatch" style="background:#2a0707"></i>Black red · done</span>
+    </div>
+    <div class="mapboard" id="coverage"></div>
+    <div class="week">
+      <a class="daycard hard" href="#monday"><strong>Mon</strong><em>Upper body</em><span>65 min · 6 lifts</span></a>
+      <a class="daycard" href="#tuesday"><strong>Tue</strong><em>Easy run</em><span>25–35 min</span></a>
+      <a class="daycard hard" href="#wednesday"><strong>Wed</strong><em>Legs and abs</em><span>60 min · 6 lifts</span></a>
+      <a class="daycard rest" href="#thursday"><strong>Thu</strong><em>Walk</em><span>20–30 min</span></a>
+      <a class="daycard hard" href="#friday"><strong>Fri</strong><em>Full body</em><span>65 min · 6 lifts</span></a>
+      <a class="daycard" href="#saturday"><strong>Sat</strong><em>Sprints</em><span>25–35 min</span></a>
+      <a class="daycard rest" href="#sunday"><strong>Sun</strong><em>Full rest</em><span>Sleep and eat</span></a>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>How to run each gym day</h2>
+    <div class="callout">
+      <strong>Warm-up, 8–10 minutes.</strong> Five minutes easy bike or rower. Then two light sets of the first lift: empty bar, or about half your working weight, for 8 reps. After that, start the working sets.
+    </div>
+    <div class="rules">
+      <ul>
+        <li>Rest 2.5–3 minutes after squat, bench, deadlift, pull-ups, and rows. Rest 60–90 seconds on the smaller exercises.</li>
+        <li>Stop each set with about 2 reps still available. Six exercises is the whole session. Do not add more.</li>
+        <li>Creatine: 5 g every day, including rest days, with a meal. Do not load and do not skip weeks.</li>
+        <li>Week 1 is a test. Pick a weight that feels like 7 out of 10. If you have no baseline: bench 30–40 kg, squat 40–50 kg, deadlift 50–60 kg. A standard bar is 20 kg.</li>
+        <li>When every set hits the top of the rep range with clean form, add 2.5 kg on upper-body barbell lifts, 5 kg on squat and deadlift, or the next dumbbell.</li>
+        <li>If the lower back rounds on a squat or deadlift, reduce the weight before the next set.</li>
+        <li>Sleep 7.5–9 hours. Drink about 3 litres of water, and closer to 3.5 litres on run and sprint days.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="day" id="monday">
+    <div class="dayhead">
+      <div>
+        <p class="tag">Monday · 65 min · 6 exercises</p>
+        <h2>Upper body</h2>
+      </div>
+      <p class="sub">Chest, lats, mid-back, shoulders, biceps, and triceps. The row covers the rear shoulders today. Lateral raises cover the side shoulders. Arms are one short superset at the end.</p>
+    </div>
+    <div class="dayhit" data-through="monday" data-focus="monday"></div>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">01</span><div><h3>Bench press</h3><p class="dose">Flat bench · Olympic bar · 3 × 8 · rest 3 min</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/bench-press-form.jpg" alt="Bench press start and bottom positions">
+          <figcaption>Start with the bar over the chest. Lower it to the lower chest with elbows near 45°.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Feet flat, pressed into the floor.</li>
+            <li>Shoulder blades pulled back and down on the bench.</li>
+            <li>Grip just outside the shoulders. Wrists stacked over the elbows.</li>
+            <li>Lower the bar to the lower chest. Press up and slightly back toward the rack.</li>
+            <li>Set the safety pins just above chest height, or use a spotter.</li>
+          </ol>
+          <p class="alt"><strong>Machine:</strong> seated chest press. Handles at mid-chest, back flat on the pad, arms nearly straight at the top.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">02</span><div><h3>Pull-up</h3><p class="dose">Pull-up bar · overhand · 3 × 6–10 · rest 2.5 min</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/pull-up-form.jpg" alt="Strict overhand pull-up, hang and top">
+          <figcaption>Dead hang, then chin over the bar. Elbows travel toward the ribs.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Hands just outside the shoulders, palms facing away.</li>
+            <li>Start from a full hang. Shoulders pulled down, away from the ears.</li>
+            <li>Pull until the chin clears the bar. Chest moves toward the bar.</li>
+            <li>Lower until the arms are straight. Keep the body quiet.</li>
+          </ol>
+          <p class="alt"><strong>Machine:</strong> assisted pull-up. Set the assistance so the last reps are hard and strict. Reduce the help over the weeks. Under 6 clean reps means stay on the assisted machine.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">03</span><div><h3>Shoulder press</h3><p class="dose">Seated shoulder-press machine · 3 × 10 · rest 2 min</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/shoulder-press-form.jpg" alt="Seated shoulder press start and top">
+          <figcaption>Handles start at shoulder height. Press up with the shoulders staying down.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Seat height so the handles begin at the shoulders.</li>
+            <li>Back on the pad. Feet flat.</li>
+            <li>Press up. Keep the shoulders away from the ears.</li>
+            <li>Lower until the elbows sit just below shoulder height.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">04</span><div><h3>Seated cable row</h3><p class="dose">Seated row · V-handle · 3 × 10 · rest 2 min</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/seated-row-form.jpg" alt="Seated cable row start and pull">
+          <figcaption>Sit tall. Pull the handle to the lower ribs and squeeze the shoulder blades.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Knees softly bent. Chest up.</li>
+            <li>Pull the handle to the lower ribs.</li>
+            <li>Shoulder blades meet. Elbows stay close.</li>
+            <li>Return until the arms are long. The torso barely moves.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">05</span><div><h3>Lateral raise</h3><p class="dose">Light dumbbells · 2 × 12–15 · rest 60 sec · side shoulders</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/lateral-raise-form.jpg" alt="Dumbbell lateral raise start and top">
+          <figcaption>Soft elbows. Raise only to shoulder height. Shoulders stay down.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Soft bend in the elbows. Raise out to shoulder height.</li>
+            <li>Shoulders stay down, away from the ears.</li>
+            <li>Lower for a full 2 seconds. Start at 4–6 kg per hand.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">06</span><div><h3>Curl and triceps pushdown</h3><p class="dose">Superset · 2 rounds · curl 12, then pushdown 12 · rest 60 sec · biceps and triceps</p></div></div>
+      <div class="cols">
+        <div>
+          <figure class="shot">
+            <img src="images/curl-form.jpg" alt="Dumbbell curl start and top">
+            <figcaption>Curl: elbows pinned, no swing.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="images/triceps-pushdown-form.jpg" alt="Triceps pushdown start and arms straight">
+            <figcaption>Pushdown: elbows stay at your sides.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <ol class="cues">
+            <li>Do one set of curls, then one set of pushdowns. That is one round. Rest 60 seconds. Do a second round.</li>
+            <li>Curls: elbows touch the sides. Lower for 2 seconds. Start at 4–8 kg per hand.</li>
+            <li>Pushdowns: upper arms stay still. Straighten the arms and squeeze.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="day" id="tuesday">
+    <div class="dayhead">
+      <div>
+        <p class="tag">Tuesday · 25–35 min</p>
+        <h2>Easy run</h2>
+      </div>
+    </div>
+    <article class="lift">
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/run-sprint-form.jpg" alt="Easy run posture beside a sprint stride">
+          <figcaption>Use the EASY RUN panel. Upright, relaxed, foot landing under the body.</figcaption>
+        </figure>
+        <div>
+          <p>Conversational pace. You can speak in full sentences the whole time. For most people at this size that is about <strong>6:30–8:00 per km</strong>, or treadmill <strong>7–9 km/h</strong>. Expect about 3–5 km.</p>
+          <ol class="cues">
+            <li>3 minutes very easy jog or brisk walk.</li>
+            <li>25–35 minutes steady.</li>
+            <li>3 minutes walk.</li>
+          </ol>
+          <p class="alt">Flat route or treadmill. If the breath turns into gasping, slow down. Leave the sprints for Saturday. This run does not paint new muscle. Monday’s color stays as it is.</p>
+        </div>
+      </div>
+    </article>
+    <div class="dayhit" data-through="tuesday" data-focus="tuesday"></div>
+  </section>
+
+  <section class="day" id="wednesday">
+    <div class="dayhead">
+      <div>
+        <p class="tag">Wednesday · 60 min · 6 exercises</p>
+        <h2>Legs and abs</h2>
+      </div>
+      <p class="sub">Quads, hamstrings, glutes, calves, lower back, abs, and obliques. The plank is gone. The leg raise covers the abs.</p>
+    </div>
+    <div class="dayhit" data-through="wednesday" data-focus="wednesday"></div>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">01</span><div><h3>Back squat</h3><p class="dose">Squat rack · bar on the traps · 3 × 8 · rest 3 min</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/back-squat-form.jpg" alt="Back squat start and bottom">
+          <figcaption>Bar on the upper back. Hips travel down until the thighs are at least parallel.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Bar on the upper traps, clear of the neck.</li>
+            <li>Feet about shoulder width, toes slightly out.</li>
+            <li>Brace, then sit the hips back and down.</li>
+            <li>Knees track over the toes. Heels stay down. Chest stays up.</li>
+            <li>Drive up through the whole foot.</li>
+          </ol>
+          <p class="alt"><strong>If the lower back rounds:</strong> use the hack squat or leg press while you practice a lighter bar. On the leg press, feet mid-platform, lower to about 90° at the knee, lower back glued to the pad.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">02</span><div><h3>Romanian deadlift</h3><p class="dose">Barbell or dumbbells · 3 × 10 · rest 2.5 min</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/romanian-deadlift-form.jpg" alt="Romanian deadlift start and bottom hinge">
+          <figcaption>Hinge at the hips. Knees stay softly bent. Stop around mid-shin.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Stand tall with a small, fixed knee bend.</li>
+            <li>Push the hips back. Slide the bar along the legs.</li>
+            <li>Stop when the hamstrings stretch, usually around the mid-shin.</li>
+            <li>Back stays flat. Stand by driving the hips forward.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">03</span><div><h3>Dumbbell lunge</h3><p class="dose">3 × 10 each leg · rest 90 sec</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/lunge-form.jpg" alt="Dumbbell lunge start and bottom">
+          <figcaption>Long step, torso upright, front heel planted.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Take a long step.</li>
+            <li>Front knee stays over the ankle area.</li>
+            <li>Back knee travels toward the floor.</li>
+            <li>Push through the front heel to stand. Dumbbells hang at the sides.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">04</span><div><h3>Standing calf raise</h3><p class="dose">Standing calf machine · 3 × 15 · rest 60 sec</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/calf-raise-form.jpg" alt="Standing calf raise stretch and top">
+          <figcaption>Heels drop below the step, then rise as high as you can and pause.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Balls of the feet on the step. Shoulders under the pads.</li>
+            <li>Drop the heels until the calves stretch. Pause.</li>
+            <li>Rise onto the toes and pause for 1 second.</li>
+            <li>Knees stay softly straight.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">05</span><div><h3>Lying leg raise</h3><p class="dose">Floor · 3 × 8–12 · rest 60 sec · abs</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/leg-raise-form.jpg" alt="Lying leg raise start and top">
+          <figcaption>Lower back stays on the floor. Legs rise until the hips are near 90°.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Lie on your back. Hands under the hips or beside them. Lower back pressed into the floor.</li>
+            <li>Raise the legs until the hips are at about 90°.</li>
+            <li>Lower until the heels nearly reach the floor. Stop before the lower back lifts.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">06</span><div><h3>Side plank</h3><p class="dose">Floor · 2 × 20 sec each side · rest 45 sec · obliques</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/side-plank-form.jpg" alt="Side plank setup and hips-up hold">
+          <figcaption>Elbow under the shoulder. Lift the hips into a straight line.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Elbow under the shoulder. Feet stacked.</li>
+            <li>Lift the hips until the body is a straight line.</li>
+            <li>End the set when the hip drops.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="day" id="thursday">
+    <div class="dayhead">
+      <div>
+        <p class="tag">Thursday · 20–30 min</p>
+        <h2>Recovery walk</h2>
+      </div>
+    </div>
+    <div class="card" style="padding:18px 20px">
+      <ol class="cues">
+        <li>20–30 minutes of easy walking.</li>
+        <li>8 minutes of light stretching: hip flexors, hamstrings, chest, upper back.</li>
+        <li>Gym and running stay off the schedule. No new muscle color today.</li>
+      </ol>
+    </div>
+    <div class="dayhit" data-through="thursday" data-focus="thursday"></div>
+  </section>
+
+  <section class="day" id="friday">
+    <div class="dayhead">
+      <div>
+        <p class="tag">Friday · 65 min · 6 exercises</p>
+        <h2>Full body</h2>
+      </div>
+      <p class="sub">Second pass for chest, back, shoulders, arms, quads, hamstrings, and glutes. Face pulls finish the rear shoulders. Abs and calves stay on Wednesday.</p>
+    </div>
+    <div class="dayhit" data-through="friday" data-focus="friday"></div>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">01</span><div><h3>Deadlift</h3><p class="dose">Conventional barbell · 3 × 5 · rest 3 min</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/deadlift-form.jpg" alt="Conventional deadlift setup and lockout">
+          <figcaption>Bar over mid-foot. Flat back. Stand tall without leaning backward.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Bar over the middle of the foot. Shins close to the bar.</li>
+            <li>Hips higher than a squat and lower than a pure hinge.</li>
+            <li>Flat back, chest up, arms straight.</li>
+            <li>Push the floor away. The bar stays against the legs.</li>
+            <li>Hips and knees finish together. Stand tall.</li>
+          </ol>
+          <p class="alt"><strong>Machine / bar option:</strong> a trap bar is a good learning tool if the gym has one. If the lower back rounds, the load is too heavy.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">02</span><div><h3>Incline dumbbell press</h3><p class="dose">Bench at 30° · 3 × 10 · rest 2 min</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/incline-dumbbell-press-form.jpg" alt="Incline dumbbell press start and top">
+          <figcaption>Bench around 30°. Elbows about 45° from the torso.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Set the bench to about 30°.</li>
+            <li>Dumbbells start at chest level.</li>
+            <li>Press up over the upper chest until the arms are nearly straight.</li>
+            <li>Feet stay flat. Shoulder blades stay on the bench.</li>
+          </ol>
+          <p class="alt"><strong>Machine:</strong> incline chest press. Seat set so the handles meet the upper chest.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">03</span><div><h3>Lat pulldown</h3><p class="dose">Lat pulldown machine · 3 × 10 · rest 2 min</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/lat-pulldown-form.jpg" alt="Lat pulldown start and pull to the chest">
+          <figcaption>Slight lean. Pull the bar to the upper chest, in front of the head.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Grip a little wider than the shoulders.</li>
+            <li>Thighs locked under the pads.</li>
+            <li>Lean back only about 10°.</li>
+            <li>Pull the bar to the upper chest. Elbows drive down.</li>
+            <li>Control the bar back to straight arms.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">04</span><div><h3>Bulgarian split squat</h3><p class="dose">Rear foot on a bench · dumbbells · 2 × 10 each leg · rest 90 sec</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/bulgarian-split-squat-form.jpg" alt="Bulgarian split squat start and bottom">
+          <figcaption>Rear foot on the bench. Most of the load stays on the front heel.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Rear foot on a flat bench, laces down.</li>
+            <li>Front foot far enough forward for a deep knee bend.</li>
+            <li>Lower the back knee toward the floor.</li>
+            <li>Torso slightly forward. Front heel stays down.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">05</span><div><h3>Lateral raise</h3><p class="dose">Light dumbbells · 2 × 12 · rest 60 sec</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/lateral-raise-form.jpg" alt="Dumbbell lateral raise start and top">
+          <figcaption>Soft elbows. Raise to shoulder height. Shoulders stay down.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Stand tall with a small bend in the elbows.</li>
+            <li>Raise the dumbbells out to shoulder height.</li>
+            <li>Keep the shoulders away from the ears.</li>
+            <li>Lower slowly. Start at 4–6 kg per hand. This is the second side-shoulder session of the week.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="lift">
+      <div class="lift-top"><span class="num">06</span><div><h3>Face pull</h3><p class="dose">Cable rope · 2 × 15 · rest 60 sec · rear shoulders and traps</p></div></div>
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/face-pull-form.jpg" alt="Cable face pull start and pull to the face">
+          <figcaption>Hands beside the ears, elbows high. This is the rear-shoulder work for the week. The Monday row already started it.</figcaption>
+        </figure>
+        <div>
+          <ol class="cues">
+            <li>Rope at face height. Pull toward the face until the hands are beside the ears.</li>
+            <li>Elbows high. Shoulder blades together at the finish.</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="day" id="saturday">
+    <div class="dayhead">
+      <div>
+        <p class="tag">Saturday · 25–35 min</p>
+        <h2>Sprint session</h2>
+      </div>
+      <p class="sub">Quads, hamstrings, glutes, and calves get their third hit. This is the day the legs turn black red and the whole body is finished.</p>
+    </div>
+    <div class="dayhit" data-through="saturday" data-focus="saturday"></div>
+    <article class="lift">
+      <div class="cols">
+        <figure class="shot">
+          <img src="images/run-sprint-form.jpg" alt="Easy run posture beside a sprint stride">
+          <figcaption>Use the SPRINT panel. Tall posture, foot landing under the hips, shoulders relaxed.</figcaption>
+        </figure>
+        <div>
+          <p class="dose">Track, field, or a quiet straight path. Week 1 can be 4 × 12 seconds. From week 2, use the full session.</p>
+          <ol class="cues">
+            <li>8–10 minutes easy jog.</li>
+            <li>Leg swings, 10 each leg, plus two easy 40 m build-ups.</li>
+            <li><strong>5 × 15 seconds</strong> at 80–90% effort. Fast and relaxed.</li>
+            <li>Walk back. Rest 2–3 full minutes.</li>
+            <li>5–10 minutes walking to cool down.</li>
+          </ol>
+          <p class="alt">Shoulders stay loose. Arms swing from cheek height to the hip. Stop the session if a hamstring tightens.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="day" id="sunday">
+    <div class="dayhead">
+      <div>
+        <p class="tag">Sunday</p>
+        <h2>Full rest</h2>
+      </div>
+    </div>
+    <div class="card" style="padding:18px 20px">
+      <p>Sleep, the rest-day meals, and a short walk only if you want one. Training stays off. The map below is the finished week: every muscle is black red.</p>
+    </div>
+    <div class="dayhit" data-through="done" data-focus="sunday"></div>
+  </section>
+
+  <section id="food">
+    <h2>Food for the week</h2>
+    <p class="sub">Portions for 66 kg while building muscle. Protein stays high every day. Carbs are larger on lift days and before Saturday’s sprints. Weigh food for the first two weeks, then the plates become automatic.</p>
+    <div class="table-scroll"><table>
+      <thead>
+        <tr><th></th><th>Lift days<br>Mon Wed Fri</th><th>Easy run<br>Tuesday</th><th>Sprints<br>Saturday</th><th>Rest<br>Thu Sun</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Calories</td><td>2,800–3,000</td><td>2,600–2,800</td><td>2,700–2,900</td><td>2,500–2,700</td></tr>
+        <tr><td>Protein</td><td>140–160 g</td><td>140 g</td><td>140–150 g</td><td>140 g</td></tr>
+        <tr><td>Fat</td><td>70–80 g</td><td>70 g</td><td>70 g</td><td>70 g</td></tr>
+        <tr><td>Carbs</td><td>Rice, potatoes, fruit, bread</td><td>A bit less starch</td><td>More before the sprints</td><td>Smaller starch portions</td></tr>
+        <tr><td>Water</td><td>3 L</td><td>3.5 L</td><td>3.5 L</td><td>2.5–3 L</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="grid2" style="margin-top:14px">
+      <article class="meal">
+        <h3>Lift days</h3>
+        <p class="dose">Monday, Wednesday, Friday · about 2,900 kcal. Clock below assumes the gym at 17:30. Morning training: eat the pre-gym plate first, train, then the breakfast plate.</p>
+        <ul class="clean">
+          <li><strong>Breakfast.</strong> 3 whole eggs with 1 tsp olive oil. 80 g oats cooked in 250 ml whole milk. 1 banana. About 40 g protein.</li>
+          <li><strong>Lunch.</strong> 150 g cooked chicken or 130 g cooked lean beef. 90 g dry rice (about 270 g cooked). 200 g vegetables. 1 apple. 1 tsp olive oil. About 50 g protein.</li>
+          <li><strong>90 minutes before the gym.</strong> 2 slices of bread (60 g). 200 g plain Greek yogurt. 1 tbsp honey. About 25 g protein.</li>
+          <li><strong>Dinner.</strong> The protein below, plus 400 g boiled potatoes or 80 g dry rice, and a large salad with olive oil. About 30 g protein.</li>
+          <li><strong>Evening.</strong> 150 g cottage cheese or Greek yogurt. 20 g almonds or walnuts. About 20 g protein.</li>
+        </ul>
+        <p class="alt"><strong>Dinner rotation.</strong> Monday: 1 can of sardines in olive oil, drained (about 100 g fish). Wednesday: 140 g cooked chicken, and make lunch the beef meal. Friday: 130 g cooked lean beef, lunch can be chicken.</p>
+      </article>
+      <article class="meal">
+        <h3>Run, sprint, rest</h3>
+        <p><strong>Tuesday.</strong> Same meals as a lift day, with 60 g dry rice at lunch and about two thirds of the dinner potatoes or rice. Eat the banana and yogurt before a morning run.</p>
+        <p><strong>Saturday, 90 minutes before sprints.</strong> 60 g oats with 200 ml milk, 1 banana, 150 g Greek yogurt, 1 tsp honey.</p>
+        <p><strong>After sprints.</strong> 3 eggs, 150 g cooked beef or chicken, 80 g dry rice, vegetables, 1 fruit. Evening: 150 g cottage cheese and 20 g nuts.</p>
+        <p><strong>Thursday and Sunday.</strong> Same breakfast and the same protein. Lunch rice drops to 50 g dry. Dinner potatoes drop to 250 g. Fruit covers extra hunger.</p>
+        <p class="alt"><strong>Creatine, every day.</strong> 5 g creatine monohydrate with a meal, including Thursday and Sunday. Stir it into yogurt or water. Do not load, and do not take a week off. The scale can rise 0.5–1.5 kg in the first 2–3 weeks from water stored in the muscle. Keep drinking about 3 litres. One coffee before training is fine. Skip caffeine after 14:00 if sleep is light.</p>
+      </article>
+    </div>
+
+    <article class="meal" style="margin-top:14px">
+      <h3>Shopping list for one week</h3>
+      <div class="grid2">
+        <ul class="clean">
+          <li>Eggs, 18–21</li>
+          <li>Whole milk, about 2 litres</li>
+          <li>Oats, 500 g</li>
+          <li>Greek yogurt and cottage cheese</li>
+          <li>Chicken breast and lean beef</li>
+          <li>Sardines in olive oil, 2 cans</li>
+        </ul>
+        <ul class="clean">
+          <li>Rice, potatoes, bread</li>
+          <li>Bananas, apples, one other fruit</li>
+          <li>Vegetables and salad</li>
+          <li>Olive oil, almonds or walnuts, honey</li>
+          <li>Creatine monohydrate, 5 g a day (about 150 g for the month)</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="progress">
+    <h2>Six months</h2>
+    <p class="sub">Keep this exact week for 24 weeks. The exercises do not change. The weight does. A good result at your size is the main lifts moving up for most of the six months, and about 3–5 kg on the scale after the first creatine water gain.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>When</th><th>What you do</th></tr></thead>
+      <tbody>
+        <tr><td>Weeks 1–2</td><td>Learn the positions. Write down the weights. Add load only when a set feels easy.</td></tr>
+        <tr><td>Weeks 3–7</td><td>Add weight when every set hits the top reps with 2 reps left. Upper body +2.5 kg. Squat and deadlift +5 kg. Dumbbells, the next pair.</td></tr>
+        <tr><td>Week 8</td><td>Deload. Same exercises at about 60% of the weight. Sleep and eat as usual. Keep the 5 g of creatine.</td></tr>
+        <tr><td>Weeks 9–15</td><td>Build again from the week-7 weights. If a weight feels heavy, repeat it next time instead of forcing a jump.</td></tr>
+        <tr><td>Week 16</td><td>Second deload. Same 60% week.</td></tr>
+        <tr><td>Weeks 17–23</td><td>Smaller jumps. Add weight only when all reps are clean. 2.5 kg on squat and deadlift is enough when 5 kg is too much.</td></tr>
+        <tr><td>Week 24</td><td>Deload, then repeat weeks 17–23 with the new weights. Same meals, same creatine, same six exercises.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout" style="margin-top:14px">
+      Weigh yourself three mornings a week and use the average. After the first creatine bump, a useful gain is about <strong>0.3–0.5 kg per month</strong>. Flat weight for two weeks means add one serving of rice or milk. A fast jump at the waist means hold the food where it is. Take 4–5 easy days of walking if strength drops for two sessions, sleep falls apart, or a joint keeps hurting. Creatine stays on during those days.
+    </div>
+  </section>
+
+  <section id="log" class="log">
+    <h2>Weekly log</h2>
+    <p class="sub">Ticks and numbers stay in this browser. They are saved on this computer only.</p>
+    <div class="grid2">
+      <article class="meal">
+        <h3>This week</h3>
+        <label class="check"><input data-save="mon" type="checkbox"> Monday upper body</label>
+        <label class="check"><input data-save="tue" type="checkbox"> Tuesday easy run</label>
+        <label class="check"><input data-save="wed" type="checkbox"> Wednesday lower body</label>
+        <label class="check"><input data-save="thu" type="checkbox"> Thursday walk</label>
+        <label class="check"><input data-save="fri" type="checkbox"> Friday full body</label>
+        <label class="check"><input data-save="sat" type="checkbox"> Saturday sprints</label>
+        <label class="check"><input data-save="sun" type="checkbox"> Sunday full rest</label>
+      </article>
+      <article class="meal">
+        <h3>Main lifts</h3>
+        <p class="dose">Write the working weight in kg and how the session felt.</p>
+        <p><label>Bench press <input data-save="bench" type="text" placeholder="e.g. 40 kg × 8"></label></p>
+        <p><label>Back squat <input data-save="squat" type="text" placeholder="e.g. 50 kg × 8"></label></p>
+        <p><label>Deadlift <input data-save="dead" type="text" placeholder="e.g. 60 kg × 5"></label></p>
+        <p><label>Morning weight average (kg) <input data-save="bw" type="text" placeholder="66.4"></label></p>
+        <p><label>Sleep (hours) <input data-save="sleep" type="text" placeholder="8"></label></p>
+        <p><label>Energy <input data-save="energy" type="text" placeholder="Normal or drained"></label></p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p>General training and meal plan for healthy muscle gain. It is a coaching report, and it is not a medical treatment or a testosterone prescription. Symptoms that worry you belong with a doctor and a blood test.</p>
+    <p>Photos are position guides. On the calf raise, drop the heels below the step, then rise onto the toes.</p>
+  </footer>
+</div>
+<script>
+  const WORK = {
+    monday: ["chest","front","side","rear","biceps","triceps","lats","midback","traps"],
+    wednesday: ["quads","hams","glutes","calves","abs","obliques","lowback"],
+    friday: ["chest","front","side","rear","triceps","lats","biceps","quads","glutes","hams","lowback","traps","midback"],
+    saturday: ["quads","hams","glutes","calves"]
+  };
+  const ORDER = ["monday","wednesday","friday","saturday"];
+  const DOSE = {
+    chest:2, front:2, side:2, rear:2, biceps:2, triceps:2,
+    lats:2, midback:2, traps:2, lowback:2,
+    abs:1, obliques:1,
+    quads:3, hams:3, glutes:3, calves:2
+  };
+  const LABEL = {
+    chest:"Chest", front:"Front shoulders", side:"Side shoulders", rear:"Rear shoulders",
+    biceps:"Biceps", triceps:"Triceps", lats:"Lats", midback:"Mid-back", traps:"Traps",
+    abs:"Abs", obliques:"Obliques", lowback:"Lower back",
+    quads:"Quads", hams:"Hamstrings", glutes:"Glutes", calves:"Calves"
+  };
+  const FOCUS_NOTE = {
+    monday: "Today paints the upper body light red.",
+    tuesday: "Easy run. No new muscle. Monday’s color stays.",
+    wednesday: "Today finishes abs and obliques, and starts the legs.",
+    thursday: "Walk only. No new muscle color.",
+    friday: "Second pass. Chest, back, shoulders, and arms turn black red. Legs get darker.",
+    saturday: "Sprints finish the legs and calves. The whole body is black red.",
+    sunday: "Week complete. Every muscle on the plan is black red."
+  };
+
+  function scoresUntil(day) {
+    if (day === "tuesday") return scoresUntil("monday");
+    if (day === "thursday") return scoresUntil("wednesday");
+    if (day === "sunday" || day === "done") {
+      const full = {};
+      Object.keys(DOSE).forEach((m) => { full[m] = DOSE[m]; });
+      return full;
+    }
+    const scores = {};
+    for (const d of ORDER) {
+      WORK[d].forEach((m) => { scores[m] = (scores[m] || 0) + 1; });
+      if (d === day) break;
+    }
+    return scores;
+  }
+
+  function shade(hits, dose) {
+    if (!hits) return "#f7f4ef";
+    if (hits >= dose) return "#2a0707";
+    const t = hits / dose;
+    const a = [248, 210, 203];
+    const b = [183, 28, 28];
+    const c = a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    return "rgb(" + c.join(",") + ")";
+  }
+
+  function part(id, shape) {
+    return shape.replace(/\s*\/?>$/, ` data-part="${id}" class="part"/>`);
+  }
+
+  function figure(scores) {
+    const skin = "#efe8dc";
+    const front = `
+      <text x="78" y="14" text-anchor="middle" font-size="11" fill="#5f584f" font-family="Avenir Next, Segoe UI, sans-serif">FRONT</text>
+      <ellipse cx="78" cy="40" rx="16" ry="18" fill="${skin}"/>
+      <path d="M62 56 h32 v10 h-32z" fill="${skin}"/>
+      <path d="M46 70 Q34 92 36 128 Q40 156 56 164 L70 156 L78 168 L86 156 L100 164 Q116 156 120 128 Q122 92 110 70 Q94 60 78 62 Q62 60 46 70Z" fill="${skin}"/>
+      <path d="M46 76 Q26 96 24 140 Q26 158 36 160 Q42 140 46 110 Q52 88 58 78Z" fill="${skin}"/>
+      <path d="M110 76 Q130 96 132 140 Q130 158 120 160 Q114 140 110 110 Q104 88 98 78Z" fill="${skin}"/>
+      <path d="M58 164 Q46 210 50 268 Q56 278 68 270 Q72 220 74 176Z" fill="${skin}"/>
+      <path d="M98 164 Q110 210 106 268 Q100 278 88 270 Q84 220 82 176Z" fill="${skin}"/>
+      ${part("side", `<ellipse cx="40" cy="84" rx="9" ry="12"/>`)}
+      ${part("side", `<ellipse cx="116" cy="84" rx="9" ry="12"/>`)}
+      ${part("front", `<ellipse cx="52" cy="86" rx="10" ry="13"/>`)}
+      ${part("front", `<ellipse cx="104" cy="86" rx="10" ry="13"/>`)}
+      ${part("chest", `<ellipse cx="62" cy="112" rx="14" ry="16"/>`)}
+      ${part("chest", `<ellipse cx="94" cy="112" rx="14" ry="16"/>`)}
+      ${part("biceps", `<ellipse cx="30" cy="118" rx="7" ry="18"/>`)}
+      ${part("biceps", `<ellipse cx="126" cy="118" rx="7" ry="18"/>`)}
+      ${part("obliques", `<ellipse cx="52" cy="148" rx="8" ry="18"/>`)}
+      ${part("obliques", `<ellipse cx="104" cy="148" rx="8" ry="18"/>`)}
+      ${part("abs", `<rect x="66" y="128" width="24" height="16" rx="3"/>`)}
+      ${part("abs", `<rect x="66" y="148" width="24" height="16" rx="3"/>`)}
+      ${part("abs", `<rect x="66" y="168" width="24" height="14" rx="3"/>`)}
+      ${part("quads", `<ellipse cx="62" cy="214" rx="14" ry="32"/>`)}
+      ${part("quads", `<ellipse cx="94" cy="214" rx="14" ry="32"/>`)}
+    `;
+    const back = `
+      <text x="78" y="14" text-anchor="middle" font-size="11" fill="#5f584f" font-family="Avenir Next, Segoe UI, sans-serif">BACK</text>
+      <ellipse cx="78" cy="40" rx="16" ry="18" fill="${skin}"/>
+      <path d="M62 56 h32 v10 h-32z" fill="${skin}"/>
+      <path d="M44 78 Q32 100 38 150 Q48 176 70 180 L86 180 Q108 176 118 150 Q124 100 112 78 Q96 64 78 66 Q60 64 44 78Z" fill="${skin}"/>
+      <path d="M44 82 Q24 100 22 142 Q28 160 38 158 Q44 136 50 108 Q54 90 60 82Z" fill="${skin}"/>
+      <path d="M112 82 Q132 100 134 142 Q128 160 118 158 Q112 136 106 108 Q102 90 96 82Z" fill="${skin}"/>
+      <path d="M58 176 Q44 220 50 270 Q58 280 70 268 Q74 230 76 188Z" fill="${skin}"/>
+      <path d="M98 176 Q112 220 106 270 Q98 280 86 268 Q82 230 80 188Z" fill="${skin}"/>
+      ${part("traps", `<path d="M58 74 L78 96 L98 74 L108 88 L78 108 L48 88Z"/>`)}
+      ${part("rear", `<ellipse cx="46" cy="90" rx="10" ry="12"/>`)}
+      ${part("rear", `<ellipse cx="110" cy="90" rx="10" ry="12"/>`)}
+      ${part("side", `<ellipse cx="34" cy="92" rx="7" ry="10"/>`)}
+      ${part("side", `<ellipse cx="122" cy="92" rx="7" ry="10"/>`)}
+      ${part("triceps", `<ellipse cx="28" cy="124" rx="7" ry="18"/>`)}
+      ${part("triceps", `<ellipse cx="128" cy="124" rx="7" ry="18"/>`)}
+      ${part("lats", `<path d="M48 108 Q40 140 52 168 L70 156 L70 112Z"/>`)}
+      ${part("lats", `<path d="M108 108 Q116 140 104 168 L86 156 L86 112Z"/>`)}
+      ${part("midback", `<rect x="68" y="108" width="20" height="36" rx="6"/>`)}
+      ${part("lowback", `<rect x="66" y="148" width="24" height="26" rx="6"/>`)}
+      ${part("glutes", `<ellipse cx="64" cy="186" rx="14" ry="12"/>`)}
+      ${part("glutes", `<ellipse cx="92" cy="186" rx="14" ry="12"/>`)}
+      ${part("hams", `<ellipse cx="62" cy="226" rx="12" ry="28"/>`)}
+      ${part("hams", `<ellipse cx="94" cy="226" rx="12" ry="28"/>`)}
+      ${part("calves", `<ellipse cx="60" cy="268" rx="9" ry="16"/>`)}
+      ${part("calves", `<ellipse cx="96" cy="268" rx="9" ry="16"/>`)}
+    `;
+    const svg = `<svg viewBox="0 0 360 300" role="img" aria-label="Front and back muscle map"><g transform="translate(4,6)">${front}</g><g transform="translate(180,6)">${back}</g></svg>`;
+    const holder = document.createElement("div");
+    holder.innerHTML = svg;
+    holder.querySelectorAll("[data-part]").forEach((node) => {
+      const id = node.getAttribute("data-part");
+      node.setAttribute("fill", shade(scores[id] || 0, DOSE[id] || 2));
+      const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      const hits = scores[id] || 0;
+      title.textContent = LABEL[id] + (hits >= (DOSE[id] || 2) ? " · done" : hits ? " · in progress" : " · not yet");
+      node.appendChild(title);
+    });
+    return holder.firstChild;
+  }
+
+  function chipsFor(day) {
+    const list = day === "done" || day === "sunday" ? Object.keys(LABEL) : (WORK[day] || []);
+    if (!list.length) return "";
+    return `<div class="chips">${list.map((id) => `<span class="chip">${LABEL[id]}</span>`).join("")}</div>`;
+  }
+
+  const steps = [
+    ["monday", "After Monday"],
+    ["wednesday", "After Wednesday"],
+    ["friday", "After Friday"],
+    ["saturday", "After Saturday"],
+    ["done", "Week complete"]
+  ];
+  const board = document.getElementById("coverage");
+  steps.forEach(([day, title]) => {
+    const card = document.createElement("article");
+    card.className = "mapstep";
+    card.innerHTML = `<h3>${title}</h3>`;
+    card.appendChild(figure(scoresUntil(day)));
+    board.appendChild(card);
+  });
+
+  document.querySelectorAll(".dayhit").forEach((box) => {
+    const through = box.dataset.through;
+    const focus = box.dataset.focus;
+    box.innerHTML = `<div class="figslot"></div><div><h3>Body so far</h3><p>${FOCUS_NOTE[focus] || ""}</p>${chipsFor(focus === "sunday" ? "done" : focus)}</div>`;
+    box.querySelector(".figslot").appendChild(figure(scoresUntil(through)));
+  });
+
+  const key = "yassine-training-report-v1";
+  const saved = JSON.parse(localStorage.getItem(key) || "{}");
+  document.querySelectorAll("[data-save]").forEach((el) => {
+    const id = el.dataset.save;
+    if (saved[id] != null) {
+      if (el.type === "checkbox") el.checked = !!saved[id];
+      else el.value = saved[id];
+    }
+    const write = () => {
+      saved[id] = el.type === "checkbox" ? el.checked : el.value;
+      localStorage.setItem(key, JSON.stringify(saved));
+    };
+    el.addEventListener("change", write);
+    el.addEventListener("input", write);
+  });
+</script>
+</body>
+</html>
