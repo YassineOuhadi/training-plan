@@ -1,0 +1,55 @@
+name: Save training log
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: save-log
+  cancel-in-progress: false
+
+jobs:
+  save:
+    if: startsWith(github.event.issue.title, 'log:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit logs/nickname.txt
+        id: write
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          set -euo pipefail
+          nick="${TITLE#log:}"
+          nick="$(printf '%s' "$nick" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          if ! printf '%s' "$nick" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$'; then
+            echo "valid=false" >> "$GITHUB_OUTPUT"
+            echo "Nickname must be letters, numbers, - or _."
+            exit 1
+          fi
+          mkdir -p logs
+          printf '%s\n' "$BODY" > "logs/${nick}.txt"
+          git add "logs/${nick}.txt"
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Log ${nick}"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          echo "valid=true" >> "$GITHUB_OUTPUT"
+          echo "nick=${nick}" >> "$GITHUB_OUTPUT"
+      - name: Close the log request
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NICK: ${{ steps.write.outputs.nick }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE" --body "Saved \`logs/${NICK}.txt\`. Each new save of this nickname updates that same file and adds one commit."
+          gh issue close "$ISSUE"
