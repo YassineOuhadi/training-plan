@@ -228,15 +228,27 @@
     padding: 8px 10px;
     font: inherit;
   }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .who { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; }
-  .who input { font-weight: 700; }
+  .logbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .logbar .sub { margin-bottom: 0; }
+  .team { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .summary span {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .who { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 8px; }
+  .who input { font-weight: 700; flex: 1; min-width: 120px; }
   button.ghost {
     background: transparent;
     color: var(--ink);
     border: 1px solid var(--line);
     white-space: nowrap;
   }
+  .empty-log { padding: 18px 20px; }
   .check { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
   footer { margin-top: 40px; color: var(--muted); font-size: 13.5px; }
   .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
@@ -262,8 +274,8 @@
     header.hero { padding: 24px; }
     .week { grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 800px) {
-    .pair { grid-template-columns: 1fr; }
+  @media (max-width: 700px) {
+    .logbar { flex-direction: column; }
   }
   @media (max-width: 560px) {
     .stats, .week, .mapboard, .dayhit { grid-template-columns: 1fr; }
@@ -283,7 +295,7 @@
   <header class="hero">
     <p class="eyebrow">Training report · 6 months</p>
     <h1>Strength, sprint, recover.</h1>
-    <p class="lede">One plan for two people. Three gym days of six exercises, one easy run, one sprint day. You do the same sessions. Each person uses his own weights and writes his own week in the log.</p>
+    <p class="lede">Three gym days of six exercises, one easy run, and one sprint day. The same sessions for the whole group. Everyone uses their own weights and logs the week below.</p>
     <div class="stats">
       <div class="stat"><b>3</b><span>Gym days</span></div>
       <div class="stat"><b>6</b><span>Exercises a session</span></div>
@@ -341,7 +353,7 @@
         <li>Rest 2.5–3 minutes after squat, bench, deadlift, pull-ups, and rows. Rest 60–90 seconds on the smaller exercises.</li>
         <li>Stop each set with about 2 reps still available. Six exercises is the whole session. Do not add more.</li>
         <li>Creatine: 5 g every day, including rest days, with a meal. Do not load and do not skip weeks.</li>
-        <li>Week 1 is a test for each person. Pick a weight that feels like 7 out of 10. With no baseline, try bench 30–40 kg, squat 40–50 kg, deadlift 50–60 kg. A standard bar is 20 kg. Write it in your own log.</li>
+        <li>Week 1 is a test. Pick a weight that feels like 7 out of 10. With no baseline, try bench 30–40 kg, squat 40–50 kg, deadlift 50–60 kg. A standard bar is 20 kg. Write the working weight in the log.</li>
         <li>When every set hits the top of the rep range with clean form, add 2.5 kg on upper-body barbell lifts, 5 kg on squat and deadlift, or the next dumbbell.</li>
         <li>If the lower back rounds on a squat or deadlift, reduce the weight before the next set.</li>
         <li>Sleep 7.5–9 hours. Drink about 3 litres of water, and closer to 3.5 litres on run and sprint days.</li>
@@ -804,7 +816,7 @@
 
   <section id="food">
     <h2>Food for the week</h2>
-    <p class="sub">Same meals for both of you. The amounts below are one person’s plate. A bigger person adds rice, potatoes, or milk. A smaller person keeps the protein and trims the starch. Protein stays high every day. Carbs are larger on lift days and before Saturday’s sprints.</p>
+    <p class="sub">Amounts for one person. A bigger person adds rice, potatoes, or milk. A smaller person keeps the protein and trims the starch. Protein stays high every day. Carbs are larger on lift days and before Saturday’s sprints.</p>
     <div class="table-scroll"><table>
       <thead>
         <tr><th></th><th>Lift days<br>Mon Wed Fri</th><th>Easy run<br>Tuesday</th><th>Sprints<br>Saturday</th><th>Rest<br>Thu Sun</th></tr>
@@ -865,7 +877,7 @@
 
   <section id="progress">
     <h2>Six months</h2>
-    <p class="sub">Keep this exact week for 24 weeks. The exercises do not change. Each person adds weight on his own lifts. A good six months is the main lifts still moving up, and a slow gain on the scale after the first creatine water.</p>
+    <p class="sub">Keep this exact week for 24 weeks. The exercises do not change. Each person adds weight on their own lifts. A good six months is the main lifts still moving up, and a slow gain on the scale after the first creatine water.</p>
     <div class="table-scroll"><table>
       <thead><tr><th>When</th><th>What you do</th></tr></thead>
       <tbody>
@@ -884,9 +896,15 @@
   </section>
 
   <section id="log" class="log">
-    <h2>Weekly logs</h2>
-    <p class="sub">Two logs, one for each person. Put your name on your card and tick the days you actually did. Numbers stay in this phone’s browser. Open the page on your own phone so your log stays yours. Clear the ticks on Monday and keep the weights.</p>
-    <div class="pair" id="logs"></div>
+    <div class="logbar">
+      <div>
+        <h2>Week log</h2>
+        <p class="sub">Add the people training this week. Tick the sessions each person did. The log stays in this browser. Clear week removes the ticks and keeps the weights.</p>
+      </div>
+      <button type="button" id="add-person" class="noprint">Add person</button>
+    </div>
+    <div class="summary" id="week-summary"></div>
+    <div class="team" id="logs"></div>
   </section>
 
   <footer>
@@ -1051,8 +1069,7 @@
     box.querySelector(".figslot").appendChild(figure(scoresUntil(through)));
   });
 
-  const storeKey = "training-pair-log-v1";
-  const legacyKey = "yassine-training-report-v1";
+  const storeKey = "training-team-log-v1";
   const fields = ["mon","tue","wed","thu","fri","sat","sun","bench","squat","dead","bw","sleep","energy"];
   const checks = ["mon","tue","wed","thu","fri","sat","sun"];
   const dayLabels = [
@@ -1066,26 +1083,53 @@
   ];
 
   function blankPerson(name) {
-    const person = { name };
+    const person = { id: Math.random().toString(36).slice(2, 10), name: name || "" };
     fields.forEach((field) => { person[field] = checks.includes(field) ? false : ""; });
     return person;
   }
 
+  function copyPerson(raw) {
+    const person = blankPerson("");
+    if (!raw || typeof raw !== "object") return person;
+    if (raw.name && !/^Person [12]$/.test(raw.name)) person.name = raw.name;
+    fields.forEach((field) => { if (raw[field] != null) person[field] = raw[field]; });
+    return person;
+  }
+
+  function personHasData(raw) {
+    if (!raw || typeof raw !== "object") return false;
+    if (raw.name && !/^Person [12]$/.test(raw.name)) return true;
+    return fields.some((field) => !!raw[field]);
+  }
+
   function loadStore() {
-    let data = null;
-    try { data = JSON.parse(localStorage.getItem(storeKey) || "null"); } catch (e) { data = null; }
-    if (!data || !Array.isArray(data.people) || data.people.length < 2) {
-      const people = [blankPerson("Person 1"), blankPerson("Person 2")];
+    try {
+      const data = JSON.parse(localStorage.getItem(storeKey) || "null");
+      if (data && Array.isArray(data.people)) {
+        data.people = data.people.map((raw) => {
+          const person = copyPerson(raw);
+          if (raw && raw.id) person.id = String(raw.id);
+          if (raw && typeof raw.name === "string") person.name = raw.name;
+          return person;
+        });
+        return data;
+      }
+    } catch (e) {}
+    const people = [];
+    try {
+      const pair = JSON.parse(localStorage.getItem("training-pair-log-v1") || "null");
+      if (pair && Array.isArray(pair.people)) {
+        pair.people.forEach((raw) => { if (personHasData(raw)) people.push(copyPerson(raw)); });
+      }
+    } catch (e) {}
+    if (!people.length) {
       try {
-        const old = JSON.parse(localStorage.getItem(legacyKey) || "null");
-        if (old && typeof old === "object") {
-          fields.forEach((field) => { if (old[field] != null) people[0][field] = old[field]; });
-        }
+        const old = JSON.parse(localStorage.getItem("yassine-training-report-v1") || "null");
+        if (personHasData(old)) people.push(copyPerson(old));
       } catch (e) {}
-      data = { people };
     }
-    data.people = data.people.slice(0, 2);
-    return data;
+    if (!people.length) people.push(blankPerson(""));
+    return { people };
   }
 
   function personCard(person) {
@@ -1093,10 +1137,11 @@
       `<label class="check"><input data-field="${id}" type="checkbox"> ${label}</label>`
     ).join("");
     return `
-      <article class="meal">
+      <article class="meal" data-id="${person.id}">
         <div class="who">
           <input data-name type="text" aria-label="Name" placeholder="Name" maxlength="40">
-          <button class="ghost" data-clear type="button">Clear week</button>
+          <button class="ghost noprint" data-clear type="button">Clear week</button>
+          <button class="ghost noprint" data-remove type="button">Remove</button>
         </div>
         <h3>This week</h3>
         ${days}
@@ -1105,7 +1150,7 @@
         <p><label>Bench press <input data-field="bench" type="text" placeholder="e.g. 40 kg × 8"></label></p>
         <p><label>Back squat <input data-field="squat" type="text" placeholder="e.g. 50 kg × 8"></label></p>
         <p><label>Deadlift <input data-field="dead" type="text" placeholder="e.g. 60 kg × 5"></label></p>
-        <p><label>Morning weight (kg) <input data-field="bw" type="text" placeholder="your average"></label></p>
+        <p><label>Morning weight (kg) <input data-field="bw" type="text" placeholder="average"></label></p>
         <p><label>Sleep (hours) <input data-field="sleep" type="text" placeholder="8"></label></p>
         <p><label>Energy <input data-field="energy" type="text" placeholder="Normal or drained"></label></p>
       </article>`;
@@ -1113,39 +1158,82 @@
 
   const store = loadStore();
   const logs = document.getElementById("logs");
+  const summary = document.getElementById("week-summary");
+
   function persist() {
     localStorage.setItem(storeKey, JSON.stringify(store));
+    updateSummary();
   }
-  store.people.forEach((person) => {
-    const holder = document.createElement("div");
-    holder.innerHTML = personCard(person);
-    const card = holder.firstElementChild;
-    logs.appendChild(card);
-    const name = card.querySelector("[data-name]");
-    name.value = person.name || "";
-    name.addEventListener("input", () => {
-      person.name = name.value;
-      persist();
-    });
-    card.querySelectorAll("[data-field]").forEach((el) => {
-      const id = el.dataset.field;
-      if (el.type === "checkbox") el.checked = !!person[id];
-      else el.value = person[id] || "";
-      const write = () => {
-        person[id] = el.type === "checkbox" ? el.checked : el.value;
+
+  function updateSummary() {
+    const total = store.people.length;
+    if (!total) {
+      summary.innerHTML = "<span>No one on the log yet</span>";
+      return;
+    }
+    summary.innerHTML = dayLabels.map(([id, label]) => {
+      const done = store.people.filter((person) => person[id]).length;
+      return `<span>${label.split(" ")[0]} ${done}/${total}</span>`;
+    }).join("");
+  }
+
+  function renderPeople() {
+    logs.innerHTML = "";
+    if (!store.people.length) {
+      logs.innerHTML = `<article class="meal empty-log"><p>Add a person to start this week’s log.</p></article>`;
+      updateSummary();
+      return;
+    }
+    store.people.forEach((person) => {
+      const holder = document.createElement("div");
+      holder.innerHTML = personCard(person);
+      const card = holder.firstElementChild;
+      logs.appendChild(card);
+      const name = card.querySelector("[data-name]");
+      name.value = person.name || "";
+      name.addEventListener("input", () => {
+        person.name = name.value;
         persist();
-      };
-      el.addEventListener("change", write);
-      el.addEventListener("input", write);
-    });
-    card.querySelector("[data-clear]").addEventListener("click", () => {
-      checks.forEach((field) => {
-        person[field] = false;
-        card.querySelector(`[data-field="${field}"]`).checked = false;
       });
-      persist();
+      card.querySelectorAll("[data-field]").forEach((el) => {
+        const id = el.dataset.field;
+        if (el.type === "checkbox") el.checked = !!person[id];
+        else el.value = person[id] || "";
+        const write = () => {
+          person[id] = el.type === "checkbox" ? el.checked : el.value;
+          persist();
+        };
+        el.addEventListener("change", write);
+        el.addEventListener("input", write);
+      });
+      card.querySelector("[data-clear]").addEventListener("click", () => {
+        checks.forEach((field) => {
+          person[field] = false;
+          card.querySelector(`[data-field="${field}"]`).checked = false;
+        });
+        persist();
+      });
+      card.querySelector("[data-remove]").addEventListener("click", () => {
+        const label = person.name.trim() || "this person";
+        if (!window.confirm("Remove " + label + " from the week log?")) return;
+        store.people = store.people.filter((item) => item.id !== person.id);
+        persist();
+        renderPeople();
+      });
     });
+    updateSummary();
+  }
+
+  document.getElementById("add-person").addEventListener("click", () => {
+    store.people.push(blankPerson(""));
+    persist();
+    renderPeople();
+    const names = logs.querySelectorAll("[data-name]");
+    const last = names[names.length - 1];
+    if (last) last.focus();
   });
+
+  renderPeople();
   persist();
 </script>
 </body>
