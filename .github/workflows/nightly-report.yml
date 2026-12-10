@@ -1,0 +1,43 @@
+name: Nightly report
+
+on:
+  schedule:
+    # 21:00 in Morocco, and in France while it is on UTC+1.
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: nightly-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build the report
+        run: python3 scripts/nightly_report.py > "$RUNNER_TEMP/report.txt"
+      - name: Mail the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="${{ github.repository }}"
+          num="$(gh issue list --repo "$repo" --state open --limit 30 --json number,title --jq '.[] | select(.title=="Nightly training report") | .number' | head -n 1)"
+          if [ -z "$num" ]; then
+            url="$(gh issue create --repo "$repo" --title "Nightly training report" --body-file "$RUNNER_TEMP/report.txt")"
+            num="${url##*/}"
+          else
+            gh issue edit "$num" --repo "$repo" --body-file "$RUNNER_TEMP/report.txt"
+          fi
+          {
+            printf '%s\n\n' '@YassineOuhadi'
+            cat "$RUNNER_TEMP/report.txt"
+          } > "$RUNNER_TEMP/comment.txt"
+          gh issue comment "$num" --repo "$repo" --body-file "$RUNNER_TEMP/comment.txt"

@@ -251,6 +251,7 @@
   .empty-log { padding: 18px 20px; }
   .history { margin-top: 8px; }
   .history li { margin: 8px 0; }
+  #nightly-report { white-space: pre-wrap; padding: 18px 20px; line-height: 1.45; }
   .save-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
   .save-row .dose { margin: 0; }
   .check { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
@@ -912,6 +913,9 @@
     <div class="team" id="logs"></div>
     <h3 style="margin-top:22px">Log files</h3>
     <div class="history" id="log-history"></div>
+    <h2 style="margin-top:28px">Nightly report</h2>
+    <p class="sub">Every night at 21:00 the saved logs are read and mailed to the inbox on this GitHub account. The same text stays here.</p>
+    <article class="meal" id="nightly-report">Loading the latest report…</article>
   </section>
 
   <footer>
@@ -1379,9 +1383,25 @@
     }
   }
 
+  async function loadReport() {
+    const box = document.getElementById("nightly-report");
+    try {
+      const res = await fetch("https://api.github.com/repos/" + repo + "/issues?state=open&per_page=30", {
+        headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2026-03-10" }
+      });
+      if (!res.ok) throw new Error("status " + res.status);
+      const issues = await res.json();
+      const report = (Array.isArray(issues) ? issues : []).find((item) => item.title === "Nightly training report" && !item.pull_request);
+      box.textContent = report && report.body ? report.body : "The first report is mailed at 21:00.";
+    } catch (err) {
+      box.textContent = "The nightly report will show here when GitHub is reachable.";
+    }
+  }
+
   renderPeople();
   persist();
   loadHistory();
+  loadReport();
 </script>
 </body>
 </html>
