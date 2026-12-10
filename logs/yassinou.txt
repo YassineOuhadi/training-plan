@@ -1,5 +1,5 @@
 Nickname: yassinou
-Saved: 2026-12-10T17:52:17.583Z
+Saved: 2026-12-10T17:53:18.072Z
 
 Sessions
 Monday upper body: done
@@ -11,10 +11,10 @@ Saturday sprints: not done
 Sunday full rest: not done
 
 Lifts
-Bench press: 
-Back squat: 
+Bench press: 80
+Back squat: 100
 Deadlift: 
 Morning weight (kg): 
 Sleep (hours): 
-Energy: 
+Energy: Normal
 
