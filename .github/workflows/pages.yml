@@ -21,12 +21,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build the site
+        env:
+          LOG_PAT: ${{ secrets.LOG_PAT }}
         run: |
           set -euo pipefail
           mkdir -p _site/images
           cp index.html _site/index.html
           cp -R images/. _site/images/
-          printf '%s\n' 'window.LOG_TOKEN = "";' > _site/log-token.js
+          python3 - <<'PY'
+          import json, os
+          token = os.environ.get("LOG_PAT", "")
+          with open("_site/log-token.js", "w", encoding="utf-8") as handle:
+              handle.write("window.LOG_TOKEN = " + json.dumps(token) + ";\n")
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
