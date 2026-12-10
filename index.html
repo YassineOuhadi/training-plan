@@ -220,7 +220,7 @@
   .meal h3 { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 26px; }
   ul.clean { margin: 8px 0 0; padding-left: 18px; }
   ul.clean li { margin: 5px 0; }
-  .log input[type="text"], .log input[type="number"] {
+  .log input[type="text"], .log input[type="number"], .log input[type="password"] {
     width: 100%;
     border: 1px solid var(--line);
     background: #fff;
@@ -249,6 +249,10 @@
     white-space: nowrap;
   }
   .empty-log { padding: 18px 20px; }
+  .history { margin-top: 8px; }
+  .history li { margin: 8px 0; }
+  .save-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  .save-row .dose { margin: 0; }
   .check { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
   footer { margin-top: 40px; color: var(--muted); font-size: 13.5px; }
   .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
@@ -899,12 +903,20 @@
     <div class="logbar">
       <div>
         <h2>Week log</h2>
-        <p class="sub">Add the people training this week. Tick the sessions each person did. The log stays in this browser. Clear week removes the ticks and keeps the weights.</p>
+        <p class="sub">Add the people training this week and tick the sessions they did. Save log writes a text file in the repository and makes one commit. Clear week removes the ticks and keeps the weights.</p>
       </div>
       <button type="button" id="add-person" class="noprint">Add person</button>
     </div>
+    <article class="meal noprint" style="margin-bottom:14px">
+      <h3>Repository</h3>
+      <p class="dose">Paste a GitHub token once. It stays on this phone and is not written into the repository. The token needs Contents read and write on YassineOuhadi/training-plan. A <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a> limited to that repository is the right one. The text files are public, same as this page.</p>
+      <p><label>GitHub token <input id="github-token" type="password" autocomplete="off" placeholder="github_pat_… or ghp_…"></label></p>
+      <p id="repo-status" class="dose"></p>
+    </article>
     <div class="summary" id="week-summary"></div>
     <div class="team" id="logs"></div>
+    <h3 style="margin-top:22px">Log commits</h3>
+    <div class="history" id="log-history"></div>
   </section>
 
   <footer>
@@ -1153,6 +1165,10 @@
         <p><label>Morning weight (kg) <input data-field="bw" type="text" placeholder="average"></label></p>
         <p><label>Sleep (hours) <input data-field="sleep" type="text" placeholder="8"></label></p>
         <p><label>Energy <input data-field="energy" type="text" placeholder="Normal or drained"></label></p>
+        <div class="save-row noprint">
+          <button data-commit type="button">Save log</button>
+          <p class="dose" data-status></p>
+        </div>
       </article>`;
   }
 
@@ -1213,6 +1229,7 @@
         });
         persist();
       });
+      card.querySelector("[data-commit]").addEventListener("click", () => saveLog(person, card));
       card.querySelector("[data-remove]").addEventListener("click", () => {
         const label = person.name.trim() || "this person";
         if (!window.confirm("Remove " + label + " from the week log?")) return;
@@ -1233,8 +1250,135 @@
     if (last) last.focus();
   });
 
+  const repo = "YassineOuhadi/training-plan";
+  const tokenKey = "training-log-github-token";
+  const tokenInput = document.getElementById("github-token");
+  const repoStatus = document.getElementById("repo-status");
+  tokenInput.value = localStorage.getItem(tokenKey) || "";
+  tokenInput.addEventListener("input", () => {
+    localStorage.setItem(tokenKey, tokenInput.value.trim());
+  });
+
+  function slug(name) {
+    const clean = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return clean || "person";
+  }
+
+  function stamp(date) {
+    const pad = (n) => String(n).padStart(2, "0");
+    return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate())
+      + "-" + pad(date.getHours()) + pad(date.getMinutes()) + pad(date.getSeconds());
+  }
+
+  function logText(person, savedAt) {
+    const lines = [
+      "Name: " + (person.name.trim() || "Unnamed"),
+      "Saved: " + savedAt.toISOString(),
+      "",
+      "Sessions"
+    ];
+    dayLabels.forEach(([id, label]) => {
+      lines.push(label + ": " + (person[id] ? "done" : "not done"));
+    });
+    lines.push("", "Lifts",
+      "Bench press: " + (person.bench || ""),
+      "Back squat: " + (person.squat || ""),
+      "Deadlift: " + (person.dead || ""),
+      "Morning weight (kg): " + (person.bw || ""),
+      "Sleep (hours): " + (person.sleep || ""),
+      "Energy: " + (person.energy || ""),
+      "");
+    return lines.join("\n");
+  }
+
+  function encodeContent(text) {
+    const bytes = new TextEncoder().encode(text);
+    let binary = "";
+    bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+    return btoa(binary);
+  }
+
+  async function saveLog(person, card) {
+    const token = tokenInput.value.trim();
+    const status = card.querySelector("[data-status]");
+    const button = card.querySelector("[data-commit]");
+    if (!token) {
+      repoStatus.textContent = "Paste a GitHub token first. It stays on this phone.";
+      return;
+    }
+    const savedAt = new Date();
+    const when = stamp(savedAt);
+    const who = person.name.trim() || "Unnamed";
+    const path = "logs/" + when + "-" + slug(who) + ".txt";
+    button.disabled = true;
+    status.textContent = "Saving…";
+    repoStatus.textContent = "";
+    try {
+      const res = await fetch("https://api.github.com/repos/" + repo + "/contents/" + path, {
+        method: "PUT",
+        headers: {
+          "Authorization": "Bearer " + token,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json",
+          "X-GitHub-Api-Version": "2022-11-28"
+        },
+        body: JSON.stringify({
+          message: "Log " + who + " on " + when.slice(0, 10),
+          content: encodeContent(logText(person, savedAt)),
+          branch: "main"
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || ("GitHub returned " + res.status));
+      status.textContent = "Committed";
+      repoStatus.textContent = "Committed " + path;
+      loadHistory();
+    } catch (err) {
+      status.textContent = "Not saved";
+      repoStatus.textContent = err.message || "Could not save the log.";
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function loadHistory() {
+    const box = document.getElementById("log-history");
+    box.textContent = "Loading commits…";
+    try {
+      const res = await fetch("https://api.github.com/repos/" + repo + "/commits?path=logs&per_page=30", {
+        headers: { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }
+      });
+      if (!res.ok) throw new Error("status " + res.status);
+      const commits = await res.json();
+      box.replaceChildren();
+      if (!Array.isArray(commits) || !commits.length) {
+        box.textContent = "No log commits yet.";
+        return;
+      }
+      const ul = document.createElement("ul");
+      ul.className = "clean";
+      commits.forEach((commit) => {
+        const li = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = commit.html_url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = (commit.commit.message || "Log").split("\n")[0];
+        const when = document.createElement("span");
+        when.className = "dose";
+        when.textContent = " " + (commit.commit.author.date || "").slice(0, 16).replace("T", " ");
+        li.append(link, when);
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    } catch (err) {
+      box.textContent = "Log commits will show here when GitHub is reachable.";
+    }
+  }
+
   renderPeople();
   persist();
+  loadHistory();
 </script>
 </body>
 </html>
