@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Training">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>6-month training report — Yassine</title>
+<title>6-month training plan</title>
 <style>
   :root {
     --paper: #f3efe6;
@@ -73,7 +73,7 @@
   .lede { max-width: 68ch; margin: 0; color: #e7efe9; }
   .stats {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 10px;
     margin-top: 26px;
   }
@@ -228,6 +228,15 @@
     padding: 8px 10px;
     font: inherit;
   }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .who { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; }
+  .who input { font-weight: 700; }
+  button.ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
   .check { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
   footer { margin-top: 40px; color: var(--muted); font-size: 13.5px; }
   .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0 0; font-size: 13.5px; color: var(--muted); }
@@ -253,6 +262,9 @@
     header.hero { padding: 24px; }
     .week { grid-template-columns: 1fr 1fr; }
   }
+  @media (max-width: 800px) {
+    .pair { grid-template-columns: 1fr; }
+  }
   @media (max-width: 560px) {
     .stats, .week, .mapboard, .dayhit { grid-template-columns: 1fr; }
   }
@@ -271,12 +283,11 @@
   <header class="hero">
     <p class="eyebrow">Training report · 6 months</p>
     <h1>Strength, sprint, recover.</h1>
-    <p class="lede">A six-month plan for Yassine: 24 years, 170 cm, 66 kg, taking creatine. Three gym days of six exercises, one easy run, one sprint day. Repeat the same week, add weight slowly, eat enough, and sleep. That is what builds muscle you can keep.</p>
+    <p class="lede">One plan for two people. Three gym days of six exercises, one easy run, one sprint day. You do the same sessions. Each person uses his own weights and writes his own week in the log.</p>
     <div class="stats">
-      <div class="stat"><b>170 cm</b><span>Height</span></div>
-      <div class="stat"><b>66 kg</b><span>Weight</span></div>
-      <div class="stat"><b>24</b><span>Age</span></div>
-      <div class="stat"><b>140 g</b><span>Protein / day</span></div>
+      <div class="stat"><b>3</b><span>Gym days</span></div>
+      <div class="stat"><b>6</b><span>Exercises a session</span></div>
+      <div class="stat"><b>5 g</b><span>Creatine / day</span></div>
       <div class="stat"><b>8 h</b><span>Sleep target</span></div>
     </div>
   </header>
@@ -330,7 +341,7 @@
         <li>Rest 2.5–3 minutes after squat, bench, deadlift, pull-ups, and rows. Rest 60–90 seconds on the smaller exercises.</li>
         <li>Stop each set with about 2 reps still available. Six exercises is the whole session. Do not add more.</li>
         <li>Creatine: 5 g every day, including rest days, with a meal. Do not load and do not skip weeks.</li>
-        <li>Week 1 is a test. Pick a weight that feels like 7 out of 10. If you have no baseline: bench 30–40 kg, squat 40–50 kg, deadlift 50–60 kg. A standard bar is 20 kg.</li>
+        <li>Week 1 is a test for each person. Pick a weight that feels like 7 out of 10. With no baseline, try bench 30–40 kg, squat 40–50 kg, deadlift 50–60 kg. A standard bar is 20 kg. Write it in your own log.</li>
         <li>When every set hits the top of the rep range with clean form, add 2.5 kg on upper-body barbell lifts, 5 kg on squat and deadlift, or the next dumbbell.</li>
         <li>If the lower back rounds on a squat or deadlift, reduce the weight before the next set.</li>
         <li>Sleep 7.5–9 hours. Drink about 3 litres of water, and closer to 3.5 litres on run and sprint days.</li>
@@ -793,7 +804,7 @@
 
   <section id="food">
     <h2>Food for the week</h2>
-    <p class="sub">Portions for 66 kg while building muscle. Protein stays high every day. Carbs are larger on lift days and before Saturday’s sprints. Weigh food for the first two weeks, then the plates become automatic.</p>
+    <p class="sub">Same meals for both of you. The amounts below are one person’s plate. A bigger person adds rice, potatoes, or milk. A smaller person keeps the protein and trims the starch. Protein stays high every day. Carbs are larger on lift days and before Saturday’s sprints.</p>
     <div class="table-scroll"><table>
       <thead>
         <tr><th></th><th>Lift days<br>Mon Wed Fri</th><th>Easy run<br>Tuesday</th><th>Sprints<br>Saturday</th><th>Rest<br>Thu Sun</th></tr>
@@ -831,7 +842,7 @@
     </div>
 
     <article class="meal" style="margin-top:14px">
-      <h3>Shopping list for one week</h3>
+      <h3>Shopping list for one person, one week</h3>
       <div class="grid2">
         <ul class="clean">
           <li>Eggs, 18–21</li>
@@ -854,7 +865,7 @@
 
   <section id="progress">
     <h2>Six months</h2>
-    <p class="sub">Keep this exact week for 24 weeks. The exercises do not change. The weight does. A good result at your size is the main lifts moving up for most of the six months, and about 3–5 kg on the scale after the first creatine water gain.</p>
+    <p class="sub">Keep this exact week for 24 weeks. The exercises do not change. Each person adds weight on his own lifts. A good six months is the main lifts still moving up, and a slow gain on the scale after the first creatine water.</p>
     <div class="table-scroll"><table>
       <thead><tr><th>When</th><th>What you do</th></tr></thead>
       <tbody>
@@ -873,30 +884,9 @@
   </section>
 
   <section id="log" class="log">
-    <h2>Weekly log</h2>
-    <p class="sub">Ticks and numbers stay in this browser. They are saved on this computer only.</p>
-    <div class="grid2">
-      <article class="meal">
-        <h3>This week</h3>
-        <label class="check"><input data-save="mon" type="checkbox"> Monday upper body</label>
-        <label class="check"><input data-save="tue" type="checkbox"> Tuesday easy run</label>
-        <label class="check"><input data-save="wed" type="checkbox"> Wednesday lower body</label>
-        <label class="check"><input data-save="thu" type="checkbox"> Thursday walk</label>
-        <label class="check"><input data-save="fri" type="checkbox"> Friday full body</label>
-        <label class="check"><input data-save="sat" type="checkbox"> Saturday sprints</label>
-        <label class="check"><input data-save="sun" type="checkbox"> Sunday full rest</label>
-      </article>
-      <article class="meal">
-        <h3>Main lifts</h3>
-        <p class="dose">Write the working weight in kg and how the session felt.</p>
-        <p><label>Bench press <input data-save="bench" type="text" placeholder="e.g. 40 kg × 8"></label></p>
-        <p><label>Back squat <input data-save="squat" type="text" placeholder="e.g. 50 kg × 8"></label></p>
-        <p><label>Deadlift <input data-save="dead" type="text" placeholder="e.g. 60 kg × 5"></label></p>
-        <p><label>Morning weight average (kg) <input data-save="bw" type="text" placeholder="66.4"></label></p>
-        <p><label>Sleep (hours) <input data-save="sleep" type="text" placeholder="8"></label></p>
-        <p><label>Energy <input data-save="energy" type="text" placeholder="Normal or drained"></label></p>
-      </article>
-    </div>
+    <h2>Weekly logs</h2>
+    <p class="sub">Two logs, one for each person. Put your name on your card and tick the days you actually did. Numbers stay in this phone’s browser. Open the page on your own phone so your log stays yours. Clear the ticks on Monday and keep the weights.</p>
+    <div class="pair" id="logs"></div>
   </section>
 
   <footer>
@@ -1061,21 +1051,102 @@
     box.querySelector(".figslot").appendChild(figure(scoresUntil(through)));
   });
 
-  const key = "yassine-training-report-v1";
-  const saved = JSON.parse(localStorage.getItem(key) || "{}");
-  document.querySelectorAll("[data-save]").forEach((el) => {
-    const id = el.dataset.save;
-    if (saved[id] != null) {
-      if (el.type === "checkbox") el.checked = !!saved[id];
-      else el.value = saved[id];
+  const storeKey = "training-pair-log-v1";
+  const legacyKey = "yassine-training-report-v1";
+  const fields = ["mon","tue","wed","thu","fri","sat","sun","bench","squat","dead","bw","sleep","energy"];
+  const checks = ["mon","tue","wed","thu","fri","sat","sun"];
+  const dayLabels = [
+    ["mon", "Monday upper body"],
+    ["tue", "Tuesday easy run"],
+    ["wed", "Wednesday lower body"],
+    ["thu", "Thursday walk"],
+    ["fri", "Friday full body"],
+    ["sat", "Saturday sprints"],
+    ["sun", "Sunday full rest"]
+  ];
+
+  function blankPerson(name) {
+    const person = { name };
+    fields.forEach((field) => { person[field] = checks.includes(field) ? false : ""; });
+    return person;
+  }
+
+  function loadStore() {
+    let data = null;
+    try { data = JSON.parse(localStorage.getItem(storeKey) || "null"); } catch (e) { data = null; }
+    if (!data || !Array.isArray(data.people) || data.people.length < 2) {
+      const people = [blankPerson("Person 1"), blankPerson("Person 2")];
+      try {
+        const old = JSON.parse(localStorage.getItem(legacyKey) || "null");
+        if (old && typeof old === "object") {
+          fields.forEach((field) => { if (old[field] != null) people[0][field] = old[field]; });
+        }
+      } catch (e) {}
+      data = { people };
     }
-    const write = () => {
-      saved[id] = el.type === "checkbox" ? el.checked : el.value;
-      localStorage.setItem(key, JSON.stringify(saved));
-    };
-    el.addEventListener("change", write);
-    el.addEventListener("input", write);
+    data.people = data.people.slice(0, 2);
+    return data;
+  }
+
+  function personCard(person) {
+    const days = dayLabels.map(([id, label]) =>
+      `<label class="check"><input data-field="${id}" type="checkbox"> ${label}</label>`
+    ).join("");
+    return `
+      <article class="meal">
+        <div class="who">
+          <input data-name type="text" aria-label="Name" placeholder="Name" maxlength="40">
+          <button class="ghost" data-clear type="button">Clear week</button>
+        </div>
+        <h3>This week</h3>
+        ${days}
+        <h3 style="margin-top:16px">Main lifts</h3>
+        <p class="dose">Working weight for this person.</p>
+        <p><label>Bench press <input data-field="bench" type="text" placeholder="e.g. 40 kg × 8"></label></p>
+        <p><label>Back squat <input data-field="squat" type="text" placeholder="e.g. 50 kg × 8"></label></p>
+        <p><label>Deadlift <input data-field="dead" type="text" placeholder="e.g. 60 kg × 5"></label></p>
+        <p><label>Morning weight (kg) <input data-field="bw" type="text" placeholder="your average"></label></p>
+        <p><label>Sleep (hours) <input data-field="sleep" type="text" placeholder="8"></label></p>
+        <p><label>Energy <input data-field="energy" type="text" placeholder="Normal or drained"></label></p>
+      </article>`;
+  }
+
+  const store = loadStore();
+  const logs = document.getElementById("logs");
+  function persist() {
+    localStorage.setItem(storeKey, JSON.stringify(store));
+  }
+  store.people.forEach((person) => {
+    const holder = document.createElement("div");
+    holder.innerHTML = personCard(person);
+    const card = holder.firstElementChild;
+    logs.appendChild(card);
+    const name = card.querySelector("[data-name]");
+    name.value = person.name || "";
+    name.addEventListener("input", () => {
+      person.name = name.value;
+      persist();
+    });
+    card.querySelectorAll("[data-field]").forEach((el) => {
+      const id = el.dataset.field;
+      if (el.type === "checkbox") el.checked = !!person[id];
+      else el.value = person[id] || "";
+      const write = () => {
+        person[id] = el.type === "checkbox" ? el.checked : el.value;
+        persist();
+      };
+      el.addEventListener("change", write);
+      el.addEventListener("input", write);
+    });
+    card.querySelector("[data-clear]").addEventListener("click", () => {
+      checks.forEach((field) => {
+        person[field] = false;
+        card.querySelector(`[data-field="${field}"]`).checked = false;
+      });
+      persist();
+    });
   });
+  persist();
 </script>
 </body>
 </html>
