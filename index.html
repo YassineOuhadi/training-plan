@@ -907,7 +907,7 @@
       </div>
       <button type="button" id="add-person" class="noprint">Add person</button>
     </div>
-    <p class="dose noprint" id="repo-status">No token on the phone. Save log opens a GitHub form with the text ready. Submit it once while logged in. GitHub Actions uses its own secret token to commit the file.</p>
+    <p class="dose noprint" id="repo-status">Save log commits logs/nickname.txt. The same nickname updates that same file.</p>
     <div class="summary" id="week-summary"></div>
     <div class="team" id="logs"></div>
     <h3 style="margin-top:22px">Log files</h3>
@@ -919,6 +919,7 @@
     <p>Photos are position guides. On the calf raise, drop the heels below the step, then rise onto the toes.</p>
   </footer>
 </div>
+<script src="log-token.js"></script>
 <script>
   const WORK = {
     monday: ["chest","front","side","rear","biceps","triceps","lats","midback","traps"],
@@ -1275,17 +1276,64 @@
 
   function saveLog(person, card) {
     const status = card.querySelector("[data-status]");
+    const button = card.querySelector("[data-commit]");
     const nick = person.name.trim();
     if (!nicknameOk(nick)) {
       status.textContent = "Nickname: letters, numbers, - or _.";
       return;
     }
-    const url = "https://github.com/" + repo + "/issues/new?title="
-      + encodeURIComponent("log: " + nick)
-      + "&body=" + encodeURIComponent(logText(person, new Date()));
-    status.textContent = "Submit that GitHub page. It commits logs/" + nick + ".txt";
-    repoStatus.textContent = "Waiting for the " + nick + " form to be submitted.";
-    window.open(url, "_blank", "noopener");
+    const token = window.LOG_TOKEN || "";
+    if (!token) {
+      status.textContent = "The log key is not on this site yet.";
+      return;
+    }
+    const savedAt = new Date();
+    const marker = savedAt.toISOString();
+    button.disabled = true;
+    status.textContent = "Saving…";
+    repoStatus.textContent = "";
+    fetch("https://api.github.com/repos/" + repo + "/actions/workflows/save-log.yml/dispatches", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + token,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "X-GitHub-Api-Version": "2026-03-10"
+      },
+      body: JSON.stringify({
+        ref: "main",
+        inputs: { nickname: nick, body: logText(person, savedAt) }
+      })
+    }).then(async (res) => {
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.message || ("GitHub returned " + res.status));
+      }
+      status.textContent = "Committing logs/" + nick + ".txt…";
+      const ready = await waitForLog(nick, marker);
+      status.textContent = ready ? "Committed logs/" + nick + ".txt" : "Commit started for logs/" + nick + ".txt";
+      if (ready) loadHistory();
+    }).catch((err) => {
+      status.textContent = err.message || "Could not save.";
+    }).finally(() => {
+      button.disabled = false;
+    });
+  }
+
+  async function waitForLog(nick, marker) {
+    for (let attempt = 0; attempt < 8; attempt += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 4000));
+      try {
+        const res = await fetch("https://api.github.com/repos/" + repo + "/contents/logs/" + nick + ".txt", {
+          headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2026-03-10" }
+        });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const text = atob((data.content || "").replace(/\n/g, ""));
+        if (text.includes(marker)) return true;
+      } catch (err) {}
+    }
+    return false;
   }
 
   async function loadHistory() {
